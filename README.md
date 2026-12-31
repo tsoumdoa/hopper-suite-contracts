@@ -9,6 +9,8 @@ Nine Grasshopper plugins ship independently. This repository records what each p
 | [Acceptance checks](ACCEPTANCE.md) | Combined scenarios in Rhino |
 | [Candidate revisions](candidates.csv) | Exact source revisions to test, with links to each PR |
 
+[Windows test results and remaining checks](RESULTS.md) cover the pinned combination.
+
 ## Run checks
 
 Use Python 3.10 or newer. No third-party packages are needed.
@@ -24,7 +26,7 @@ The second command checks pinned source files on GitHub. To run offline, pass a 
 python check.py --local path/to/repos
 ```
 
-These checks catch drift in message names, shape identity and shared hook source. They cannot prove input routing or correct file writes in a live host. The candidate list describes the review baseline. Untested means that the entire combination has not been run together.
+These checks catch drift in message names, shape identity, shared hook source, Format layout IDs and the HopperCode transaction marker. They cannot prove input routing or correct file writes in a live host. The candidate list describes the review baseline. Partial means the combination has run together with some scenarios outstanding.
 
 ## Updating a candidate
 

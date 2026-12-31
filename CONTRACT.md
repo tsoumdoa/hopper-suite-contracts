@@ -18,7 +18,7 @@ A consumer without a peer must retain standalone behavior. An unanswered query c
 
 - One owner handles a gesture from press to release or cancellation. Losing focus, closing a document and disposing a canvas must end pending gestures. A menu or text editor takes precedence over unrelated shortcuts.
 - Keep Draw shape identity stable at 96eaac68-5b6c-45a2-a21d-8d20720b58ed. A loose annotation should not be enrolled automatically by Group. Whether a loose frame is a layout obstacle remains an open product decision.
-- Layout edits mark a changed definition modified and provide one undo step per user action. A no-op must keep the existing dirty state. Never infer a peer's intent from translated labels. Group currently infers applied layouts from undo action types and geometry, which cannot identify every affected object reliably.
+- Layout edits mark a changed definition modified and provide one undo step per user action. A no-op must keep the existing dirty state. Never infer a peer's intent from translated labels. After saving, Undo and Redo of plugin-owned changes must mark the definition modified. Leave unrelated native records alone.
 - One user save should leave the intended file in sync and the UI clean. Prefer one write. With Auto on, HopperWire may perform one guarded follow-up to persist wire-only changes. Never recurse or write to a different document. Never clear the dirty flag to disguise unsaved changes. See [save checks](SAVE.md). If a write cannot be verified, return failure and preserve unsaved changes. Queued writes are bound to the document and user intent at request time. Cancel on invalidation instead of redirecting to the newly active model.
 - Draw previews only for their owning document and viewport. Restore any graphics state that the host lets you save. Specify expected screenshot and geometry-export content separately. Do not depend on activation order as the sole guarantee of overlay visibility.
 
@@ -27,3 +27,9 @@ A consumer without a peer must retain standalone behavior. An unanswered query c
 Pin shared source by immutable revision and verify the local copy offline. Group and Format currently have the same Git blob for CanvasShortcutHook.cs, 8cf774dcac97c4138a058d2103e4ea8cfeaceddd. Use that as an initial reference. Each repo may elect to upgrade independently. Never check a local build against a moving main branch.
 
 Test the candidate alone, with the oldest supported and current relevant peers, and with the suite candidate set. Keep the exact package versions, host build and feature outcomes in a release matrix. Label untested cases explicitly. A breaking change needs migration notes, a rollback fixture and an explicit end to any old guarantee. See [acceptance checks](ACCEPTANCE.md).
+
+## Optional signals inside Grasshopper
+
+- Format records expose a public Guid[] property named HopperLayoutObjectIds on HopperFormat.FormatUndoRecord. Group accepts only those placements when the record arrives. Unrelated pending exits remain eligible for Refresh. With older records Group falls back to action types and geometry, which cannot identify every affected object reliably.
+- HopperCode publishes a non-generic WeakReference to the active GH_Document in the current AppDomain under tsoumdoa.hoppercode.active-transaction.v1. It clears the slot on completion, including failure or abandonment. HopperWire checks reference identity before editing and before writing. If the same document has a transaction, skip the pending update. The next explicit save can refresh wires. An absent marker gives no guarantee with older Code builds.
+- Neither signal is serialized. Test the pair together and separately. Renaming the record type, property or slot requires a coordinated migration.

@@ -21,6 +21,6 @@ Count completed document saves separately from filesystem events. Record the hos
 
 ## Candidate notes
 
-[Wire PR 7](https://github.com/tsoumdoa/HopperWire/pull/7) uses Rhino idle time for the conditional second save. Closing immediately can leave the previous wire styles in the file. A transaction or state token created before the follow-up may become stale. For a workflow that requires exactly one write, turn Auto off and explicitly refresh before saving.
+[Wire PR 7](https://github.com/tsoumdoa/HopperWire/pull/7) uses Rhino idle time for the conditional second save. Closing immediately can leave the previous wire styles in the file. With the paired HopperCode build, begin a transaction immediately after the first save. Reconcile it after idle and expect it to remain active. Commit, save again and verify the updated style on reopen. Older builds and state tokens still need separate testing. For a workflow that requires exactly one write, turn Auto off and explicitly refresh before saving.
 
 Treat external replacements during a clean-document save and components that fail only on the actual serialization as high-priority live checks. The host may show an overwrite dialog. Source checks alone cannot certify these cases.

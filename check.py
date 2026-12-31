@@ -12,21 +12,29 @@ DRAWING = "Hopper.Grasshopper.CanvasShortcut.DrawingActive.v1"
 KEY = "Hopper.Grasshopper.CanvasShortcut.KeyObserved.v1"
 SHAPE = "96eaac68-5b6c-45a2-a21d-8d20720b58ed"
 HOOK = "8cf774dcac97c4138a058d2103e4ea8cfeaceddd"
+TRANSACTION = "tsoumdoa.hoppercode.active-transaction.v1"
+LAYOUT_IDS = "HopperLayoutObjectIds"
 FILES = {
+    "HopperWire": {"SaveFollowUp.cs": [TRANSACTION]},
+    "hoppercode": {"dotnet/Hopper.Grasshopper/BoundTransactionState.cs": [TRANSACTION]},
     "HopperDraw": {
         "Utilities/CanvasDrawingShortcut.cs": [DRAWING, KEY],
         "Shapes/NativeShapeObject.cs": [SHAPE],
     },
-    "hopper-format": {"CanvasShortcutHook.Policy.cs": [DRAWING], "CanvasShortcutHook.cs": [KEY]},
+    "hopper-format": {
+        "CanvasShortcutHook.Policy.cs": [DRAWING],
+        "CanvasShortcutHook.cs": [KEY],
+        "FormatApplier.cs": ["FormatUndoRecord", LAYOUT_IDS],
+    },
     "hoppergroup": {
         "CanvasShortcutHook.Policy.cs": [DRAWING],
         "CanvasShortcutHook.cs": [KEY],
-        "GroupMembershipManager.cs": [SHAPE],
+        "GroupMembershipManager.cs": [SHAPE, "HopperFormat.FormatUndoRecord", LAYOUT_IDS],
     },
     "better-gh-panel": {"src/BetterGhPanel/UI/PanelCanvasInput.cs": [DRAWING]},
     "dittohopper": {"src/DittoHopper.Grasshopper/CanvasPeers.cs": [DRAWING]},
 }
-REPOS = set(FILES) | {"HopperWire", "hoppercode", "m2d-plus", "conduit-plus"}
+REPOS = set(FILES) | {"m2d-plus", "conduit-plus"}
 
 
 def pins(rows):

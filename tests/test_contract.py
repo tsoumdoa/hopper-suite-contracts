@@ -31,3 +31,17 @@ class ContractTests(unittest.TestCase):
     def test_changed_hook(self):
         with self.assertRaisesRegex(ValueError, "differs"):
             check.check("hoppergroup", "CanvasShortcutHook.cs", check.KEY.encode())
+
+    def test_both_sides_of_each_optional_signal(self):
+        for signal, peers in (
+            (check.TRANSACTION, {"HopperWire", "hoppercode"}),
+            (check.LAYOUT_IDS, {"hopper-format", "hoppergroup"}),
+        ):
+            found = set()
+            for name, paths in check.FILES.items():
+                for path, values in paths.items():
+                    if signal in values:
+                        found.add(name)
+                        with self.assertRaisesRegex(ValueError, "missing"):
+                            check.check(name, path, " ".join(v for v in values if v != signal).encode())
+            self.assertEqual(found, peers)
